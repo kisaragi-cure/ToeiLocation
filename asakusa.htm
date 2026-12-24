@@ -856,6 +856,29 @@ background-color: #ffffff;
 <div id="kk20-4b" style="position: absolute; top: 7370px; left:280px; font-size:12pt; "></div>
 <div id="kk20-4" style="position: absolute; top: 7370px; left:290px; font-size:12pt; "></div>
 
+<!京急川崎-八丁畷>
+<div id="kk20-21d" style="position: absolute; top: -100px; left:-100px;"><input type="text"  id = "kk20-21" disabled / name="address" size="14" value=""　></div>
+<div id="kk20-21b" style="position: absolute; top: 7560px; left:420px; font-size:12pt; "></div>
+<div id="kk20-21e" style="position: absolute; top: 7560px; left:430px; font-size:12pt; "></div>
+<div id="kk21-20d" style="position: absolute; top: -100px; left:-100px;"><input type="text"  id = "kk21-20" disabled / name="address" size="14" value=""　></div>
+<div id="kk21-20b" style="position: absolute; top: 7560px; left:360px; font-size:12pt; "></div>
+<div id="kk21-20e" style="position: absolute; top: 7560px; left:370px; font-size:12pt; "></div>
+
+<div style="position: absolute; top: 7650px; left:220px; font-size:18pt"><p>八丁畷</p></div>
+<div id="kk21-1ad" style="position: absolute; top: -100px; left:-100px;"><input type="text"  id = "kk21-1a" disabled / name="address" size="14" value=""　></div>
+<div id="kk21-1b" style="position: absolute; top: 7655px; left:420px; font-size:12pt; "></div>
+<div id="kk21-1" style="position: absolute; top: 7655px; left:430px; font-size:12pt; "></div>
+<div id="kk21-2ad" style="position: absolute; top: -100px; left:-100px;"><input type="text"  id = "kk21-2a" disabled / name="address" size="14" value=""　></div>
+<div id="kk21-2b" style="position: absolute; top: 7655px; left:360px; font-size:12pt; "></div>
+<div id="kk21-2" style="position: absolute; top: 7655px; left:370px; font-size:12pt; "></div>
+
+<!八丁畷-鶴見市場>
+<div id="kk21-22d" style="position: absolute; top: -100px; left:-100px;"><input type="text"  id = "kk21-22" disabled / name="address" size="14" value=""　></div>
+<div id="kk21-22b" style="position: absolute; top: 7750px; left:420px; font-size:12pt; "></div>
+<div id="kk21-22e" style="position: absolute; top: 7750px; left:430px; font-size:12pt; "></div>
+<div id="kk22-21d" style="position: absolute; top: -100px; left:-100px;"><input type="text"  id = "kk22-21" disabled / name="address" size="14" value=""　></div>
+<div id="kk22-21b" style="position: absolute; top: 7750px; left:360px; font-size:12pt; "></div>
+<div id="kk22-21e" style="position: absolute; top: 7750px; left:370px; font-size:12pt; "></div>
 
 <!空港線　京急蒲田-糀谷>
 <div id="kk11-12d" style="position: absolute; top: -100px; left:-100px;"><input type="text"  id = "kk11-12" disabled / name="address" size="14" value=""　></div>
@@ -1282,8 +1305,9 @@ case 'null':
 
 //行先設定
       des= JSON.stringify(data[n].odptdestinationStation) ;
-des0= JSON.stringify(data[n].odptdestinationStation).replaceAll('"','') ;
-	if (des == undefined ){
+      des0= JSON.stringify(data[n].odptdestinationStation).replaceAll('"','') ;
+
+if (des == undefined ){
 	des = "―";
 }
 	switch (des) {
@@ -1369,7 +1393,7 @@ case '0':
 }
 
       unban1 = JSON.stringify(data[n].odpttrainNumber) ;
-	if( unban1.substr ( -2,1) == 'b' ||  unban1.substr ( -2,1) == 'a' ) {
+	if( unban1.substr ( -2,1) == 'd' || unban1.substr ( -2,1) == 'c' ||unban1.substr ( -2,1) == 'b' ||  unban1.substr ( -2,1) == 'a' ) {
       unban = unban1.substr( -5,3 ) ;
 }else{
       unban = unban1.substr( -4,3 ) ;
@@ -2920,6 +2944,30 @@ console.log(koshinH);
 document.getElementById("koshin-H").innerHTML = koshinH ;
 
 
+
+
+
+
+
+
+
+
+
+//////////直通中止設定////////////
+//(1泉岳寺、2品川)
+
+var chokugiri = 1 ;
+
+//////////////////////////////////
+
+
+
+
+
+
+
+
+
 //在線情報の処理
 let nowtime = Math.floor(Date.now() / 60000) ;
       let info = '';
@@ -3162,7 +3210,7 @@ case 'null':
 
 //運番設定
       unban1 = JSON.stringify(data2[n].odpttrainNumber) ;
-	if( unban1.substr ( -3,2) == 'SH' || unban1.substr ( -3,2) == 'DX' ){
+	if( unban1.substr ( -3,2) == 'SH' || unban1.substr ( -3,2) == 'DX' || unban1.substr ( -3,2) == 'TX'  ){
       unban = unban1.substr( -5,4 ) ;
 	} else if ( unban1.substr ( -2,1) == 'B' || unban1.substr ( -2,1) == 'C' || unban1.substr ( -2,1) == 'D' || unban1.substr ( -2,1) == 'H' || unban1.substr ( -2,1) == 'K' ||unban1.substr ( -2,1) == 'N' ||unban1.substr ( -2,1) == 'T' ||unban1.substr ( -2,1) == 'A'  ) {
       unban = unban1.substr( -4,3 ) ;
@@ -3179,6 +3227,8 @@ case 'null':
  	kind = "Ｗ";
 }
 
+
+
 //行先設定(データなし)
 	
       des= dest[unban1.replace('SH','H')]
@@ -3190,6 +3240,11 @@ case 'null':
 switch (des) {
 case '["odpt.Station:Keisei.Main.KeiseiTakasago"]':
 	des = "高";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
 	break;
 case '["odpt.Station:Toei.Asakusa.Sengakuji"]':
 	des = "泉";
@@ -3205,25 +3260,66 @@ case '["odpt.Station:Toei.Asakusa.Gotanda"]':
 	break;
 case '["odpt.Station:Toei.Asakusa.Shimbashi"]':
 	des = "新";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
 	break;
 case '["odpt.Station:Toei.Asakusa.Ningyocho"]':
 	des = "人";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
+
 	break;
 case '["odpt.Station:Toei.Asakusa.Asakusabashi"]':
 	des = "橋";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
+
 	break;
 case '["odpt.Station:Keisei.NaritaSkyAccess.NaritaAirportTerminal1"]':
 case '["odpt.Station:Keisei.Main.NaritaAirportTerminal1"]':
 	des = "空";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
+
 	break;
 case '["odpt.Station:Keisei.Main.KeiseiSakura"]':
 	des = "佐";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
+
 	break;
 case '["odpt.Station:Hokuso.Hokuso.ImbaNihonIdai"]':
 	des = "医";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
+
 	break;
 case '["odpt.Station:Keisei.Oshiage.Aoto"]':
 	des = "青";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
+
 	break;
 case '["odpt.Station:Keikyu.Airport.HanedaAirportTerminal1and2"]':
 	des = "羽";
@@ -3242,6 +3338,12 @@ case '["odpt.Station:Keikyu.Kurihama.Miurakaigan"]':
 	break;
 case '["odpt.Station:Hokuso.Hokuso.InzaiMakinohara"]':
 	des = "牧";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
+
 	break;
 case '["odpt.Station:Keikyu.Kurihama.KeikyuKurihama"]':
 	des = "久";
@@ -3251,15 +3353,39 @@ case '["odpt.Station:Keikyu.Zushi.ZushiHayama"]':
 	break;
 case '["odpt.Station:Toei.Asakusa.Oshiage"]':
 	des = "押";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
+
 	break;
 case '["odpt.Station:Keisei.Main.KeiseiNarita"]':
 	des = "成";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
+
 	break;
 case '["odpt.Station:Keisei.Main.Sogosando"]':
 	des = "宗";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
+
 	break;
 case '["odpt.Station:Shibayama.Shibayama.ShibayamaChiyoda"]':
 	des = "芝";
+if ( chokugiri == 1 ){
+des = '泉';
+} else if (chokugiri == 2){
+des = '品';
+}
+
 	break;
 case '["odpt.Station:Keikyu.Main.Shinagawa"]':
 	des = "品";
@@ -3357,7 +3483,7 @@ case ('"odpt.Station:Keikyu.Main.Shinagawa"'):
 		doc2= document.getElementById("kk01-2"); 
 		doc0= document.getElementById("kk01-2b");  
 		doc1= document.getElementById("kk01-2c");
-		if ( des != '―') {
+		if ( des != '―' && des != '品' ) {
 		shinagawa = unban ; 
 		shinagawaa = newkind[unban1.replace('SH','H')] ; 
 		shinagawab = info ;
@@ -4016,12 +4142,55 @@ case ('"odpt.Station:Keikyu.Main.KeikyuKawasaki"'):
 		doc0= document.getElementById("kk20-19b"); 
 	break ;
 
+
+	case ( '"odpt.Station:Keikyu.Main.HatchoNawate"'):	
+		nameText = document.getElementById('kk20-21');
+		target = document.getElementById('kk20-21d');
+		doc2= document.getElementById("kk20-21e"); 
+		doc0= document.getElementById("kk20-21b"); 
+	break ;
+
 	default:
 	nameText = 0;
         break ;
 	}
         break ;
 
+case ('"odpt.Station:Keikyu.Main.HatchoNawate"'):
+	switch ( scid) {
+	case ( 'null' ):
+	if ( trid == '"odpt.RailDirection:Outbound"' ) {
+		nameText = document.getElementById('kk21-1a');
+		target = document.getElementById('kk21-1ad');
+		doc2= document.getElementById("kk21-1"); 
+		doc0= document.getElementById("kk21-1b");  
+	} else {
+		nameText = document.getElementById('kk21-2a');
+		target = document.getElementById('kk21-2ad');
+		doc2= document.getElementById("kk21-2"); 
+		doc0= document.getElementById("kk21-2b");  
+	}
+	break ;
+
+	case ( '"odpt.Station:Keikyu.Main.KeikyuKawasaki"'):	
+		nameText = document.getElementById('kk21-20');
+		target = document.getElementById('kk21-20d');
+		doc2= document.getElementById("kk21-20e"); 
+		doc0= document.getElementById("kk21-20b"); 
+	break ;
+
+	case ( '"odpt.Station:Keikyu.Main.TsurumiIchiba"'):	
+		nameText = document.getElementById('kk21-22');
+		target = document.getElementById('kk21-22d');
+		doc2= document.getElementById("kk21-22e"); 
+		doc0= document.getElementById("kk21-22b"); 
+	break ;
+
+	default:
+	nameText = 0;
+        break ;
+	}
+        break ;
 
 
 ///京急蒲田(空港線)
